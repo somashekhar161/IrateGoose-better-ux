@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=IrateGoose
+Name=IrateGoosev2
 Comment=GUI to configure virtual surround sound capabilities of Pipewire
 Exec={EXEC}
-Icon=barafu-irategoose
+Icon=barafu-irategoosev2
 Categories=AudioVideo;Audio;
 Terminal=false
 StartupNotify=false

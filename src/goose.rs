@@ -8,7 +8,7 @@ use std::process::Command;
 /// Icon bytes embedded at compile time
 pub const ICON_BYTES: &[u8] = include_bytes!("../data/IrateGoose256.png");
 /// Desktop file template embedded at compile time
-const DESKTOP_TEMPLATE: &str = include_str!("../data/barafu-irategoose.desktop.template");
+const DESKTOP_TEMPLATE: &str = include_str!("../data/barafu-irategoosev2.desktop.template");
 
 /// Determine the executable path to use in the .desktop file.
 /// Returns either the binary name if the binary is in PATH and matches current_exe,
@@ -70,8 +70,8 @@ pub fn install_goose() -> Result<()> {
     let desktop_content = DESKTOP_TEMPLATE.replace("{EXEC}", &exec);
     log::debug!("Desktop content:\n{}", desktop_content);
 
-    // Create temporary .desktop file with exact name "barafu-irategoose.desktop"
-    let desktop_temp = create_temp_file(desktop_content.as_bytes(), "barafu-irategoose.desktop")?;
+    // Create temporary .desktop file with exact name "barafu-irategoosev2.desktop"
+    let desktop_temp = create_temp_file(desktop_content.as_bytes(), "barafu-irategoosev2.desktop")?;
     log::debug!("Created temporary desktop file: {}", desktop_temp.display());
 
     // Install desktop entry via xdg-desktop-menu
@@ -88,15 +88,15 @@ pub fn install_goose() -> Result<()> {
         ));
     }
 
-    // Create temporary icon file with exact name "barafu-irategoose.png"
-    let icon_temp = create_temp_file(ICON_BYTES, "barafu-irategoose.png")?;
+    // Create temporary icon file with exact name "barafu-irategoosev2.png"
+    let icon_temp = create_temp_file(ICON_BYTES, "barafu-irategoosev2.png")?;
     log::debug!("Created temporary icon file: {}", icon_temp.display());
 
     // Install icon via xdg-icon-resource
     let status = Command::new("xdg-icon-resource")
         .args(["install", "--size", "256", "--context", "apps"])
         .arg(&icon_temp)
-        .arg("barafu-irategoose")
+        .arg("barafu-irategoosev2")
         .status()
         .context("Failed to execute xdg-icon-resource")?;
 
@@ -119,7 +119,7 @@ pub fn uninstall_goose() -> Result<()> {
     // Determine executable path (same as install) to generate identical desktop content
     let exec = determine_executable()?;
     let desktop_content = DESKTOP_TEMPLATE.replace("{EXEC}", &exec);
-    let desktop_temp = create_temp_file(desktop_content.as_bytes(), "barafu-irategoose.desktop")?;
+    let desktop_temp = create_temp_file(desktop_content.as_bytes(), "barafu-irategoosev2.desktop")?;
 
     // Uninstall desktop entry
     let status = Command::new("xdg-desktop-menu")
@@ -138,7 +138,7 @@ pub fn uninstall_goose() -> Result<()> {
     // Uninstall icon
     let status = Command::new("xdg-icon-resource")
         .args(["uninstall", "--size", "256", "--context", "apps"])
-        .arg("barafu-irategoose")
+        .arg("barafu-irategoosev2")
         .status()
         .context("Failed to execute xdg-icon-resource uninstall")?;
 

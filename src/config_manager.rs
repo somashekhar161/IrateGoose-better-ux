@@ -26,6 +26,9 @@ impl ConfigManager {
     /// Suffix for virtual surround node names (appended after "effect_input." / "effect_output.")
     const VIRTUAL_NODE_SUFFIX: &str = "virtual-surround-7.1-irategoose";
 
+    /// PipeWire sink name for the virtual surround input node
+    pub const VIRTUAL_SINK_NAME: &str = "effect_input.virtual-surround-7.1-irategoose";
+
     /// Creates a new ConfigManager instance
     pub fn new(settings: Rc<RefCell<AppSettings>>) -> Result<ConfigManager> {
         // Determine the full path to the current user's ~/.config directory

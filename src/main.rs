@@ -1,4 +1,5 @@
 mod app_gui;
+mod audio_manager;
 mod config_manager;
 mod descriptions;
 mod file_manager;
@@ -127,14 +128,15 @@ fn main() {
 
     let native_options = eframe::NativeOptions {
         viewport: ViewportBuilder::default()
-            .with_app_id("barafu-irategoose")
-            .with_title("IrateGoose - Surround Sound Configurator")
+            .with_app_id("barafu-irategoosev2")
+            .with_title("IrateGoose v2 - Surround Sound Configurator")
             .with_icon(icon),
+        persist_window: true,
         ..eframe::NativeOptions::default()
     };
 
     let _ = eframe::run_native(
-        "IrateGoose - Surround Sound Configurator",
+        "IrateGoose v2 - Surround Sound Configurator",
         native_options,
         Box::new(|cc| {
             // Theme will be set by AppGUI constructor
@@ -157,7 +159,7 @@ fn show_warning(msg: &str) {
     let _ = Command::new("notify-send")
         .args([
             "--urgency=critical",
-            "--app-name=IrateGoose",
+            "--app-name=IrateGoose v2",
             "--icon=audio-volume-muted",
             msg,
         ])
